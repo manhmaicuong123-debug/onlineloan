@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="So sánh các giải pháp vay tiền online và lựa chọn khoản vay phù hợp.">
+<title>OnlineLoans - So sánh vay tiền online</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#05070b;
+    color:#fff;
+    line-height:1.6;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+.container{
+    width:92%;
+    max-width:1200px;
+    margin:auto;
+}
+
+/* HEADER */
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(5,7,11,.94);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid #1b2029;
+}
+
+.nav{
+    min-height:70px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:800;
+    letter-spacing:-1px;
+}
+
+.logo span{
+    color:#20d6a5;
+}
+
+nav{
+    display:flex;
+    gap:25px;
+}
+
+nav a{
+    color:#b8bec8;
+    font-size:14px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#20d6a5;
+}
+
+.menu{
+    display:none;
+    font-size:26px;
+    cursor:pointer;
+}
+
+/* HERO */
+.hero{
+    padding:90px 0 70px;
+    text-align:center;
+    background:
+    radial-gradient(circle at 50% 0%,rgba(32,214,165,.14),transparent 38%),
+    #05070b;
+}
+
+.badge{
+    display:inline-block;
+    padding:7px 15px;
+    border:1px solid #174e42;
+    border-radius:30px;
+    color:#20d6a5;
+    background:#071510;
+    font-size:13px;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:52px;
+    line-height:1.12;
+    max-width:800px;
+    margin:auto;
+}
+
+.hero h1 span{
+    color:#20d6a5;
+}
+
+.hero p{
+    color:#9ba3af;
+    max-width:700px;
+    margin:22px auto 30px;
+    font-size:17px;
+}
+
+.hero-btn{
+    display:inline-block;
+    background:#20d6a5;
+    color:#03100c;
+    padding:14px 28px;
+    border-radius:10px;
+    font-weight:700;
+    transition:.3s;
+}
+
+.hero-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 30px rgba(32,214,165,.18);
+}
+
+/* TRUST */
+.trust{
+    padding:25px 0;
+    border-top:1px solid #151a22;
+    border-bottom:1px solid #151a22;
+}
+
+.trust-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    text-align:center;
+}
+
+.trust-item{
+    color:#9ba3af;
+    font-size:14px;
+}
+
+.trust-item strong{
+    display:block;
+    color:#fff;
+    font-size:18px;
+}
+
+/* SECTION */
+section{
+    padding:80px 0;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.section-title h2{
+    font-size:36px;
+    margin-bottom:10px;
+}
+
+.section-title p{
+    color:#858d99;
+}
+
+/* LOANS */
+.loan-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.loan-card{
+    background:#0b0f15;
+    border:1px solid #1b222c;
+    border-radius:18px;
+    padding:25px;
+    transition:.3s;
+    position:relative;
+    overflow:hidden;
+}
+
+.loan-card:hover{
+    transform:translateY(-5px);
+    border-color:#20d6a5;
+    box-shadow:0 15px 40px rgba(0,0,0,.3);
+}
+
+.loan-number{
+    position:absolute;
+    right:20px;
+    top:15px;
+    font-size:12px;
+    color:#59616d;
+}
+
+.loan-logo{
+    width:55px;
+    height:55px;
+    border-radius:14px;
+    background:#121923;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    font-weight:bold;
+    color:#20d6a5;
+    margin-bottom:18px;
+}
+
+.loan-card h3{
+    font-size:21px;
+    margin-bottom:7px;
+}
+
+.loan-card .desc{
+    color:#858d99;
+    font-size:13px;
+    margin-bottom:18px;
+}
+
+.features{
+    list-style:none;
+    margin-bottom:22px;
+}
+
+.features li{
+    font-size:14px;
+    color:#c4c9d1;
+    margin:9px 0;
+}
+
+.features li::before{
+    content:"✓";
+    color:#20d6a5;
+    font-weight:bold;
+    margin-right:8px;
+}
+
+.loan-btn{
+    display:block;
+    width:100%;
+    text-align:center;
+    background:#20d6a5;
+    color:#03100c;
+    padding:12px;
+    border-radius:9px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.loan-btn:hover{
+    background:#27efb9;
+}
+
+/* HOW IT WORKS */
+.steps{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.step{
+    text-align:center;
+    padding:25px;
+    background:#0b0f15;
+    border:1px solid #1b222c;
+    border-radius:16px;
+}
+
+.step-icon{
+    width:55px;
+    height:55px;
+    margin:0 auto 15px;
+    border-radius:50%;
+    background:#10251f;
+    color:#20d6a5;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    font-size:20px;
+}
+
+.step h3{
+    margin-bottom:8px;
+}
+
+.step p{
+    color:#858d99;
+    font-size:14px;
+}
+
+/* ABOUT */
+.about{
+    background:#080b10;
+}
+
+.about-content{
+    max-width:850px;
+    margin:auto;
+    text-align:center;
+}
+
+.about-content p{
+    color:#9ba3af;
+    margin-bottom:15px;
+}
+
+/* REVIEWS */
+.reviews{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.review{
+    background:#0b0f15;
+    border:1px solid #1b222c;
+    border-radius:16px;
+    padding:25px;
+}
+
+.stars{
+    color:#ffc857;
+    margin-bottom:12px;
+}
+
+.review p{
+    color:#b3bac5;
+    font-size:14px;
+    margin-bottom:18px;
+}
+
+.review strong{
+    font-size:14px;
+}
+
+/* FAQ */
+.faq{
+    max-width:850px;
+    margin:auto;
+}
+
+details{
+    background:#0b0f15;
+    border:1px solid #1b222c;
+    border-radius:12px;
+    margin-bottom:12px;
+    padding:18px 20px;
+}
+
+summary{
+    cursor:pointer;
+    font-weight:bold;
+}
+
+details p{
+    color:#929aa6;
+    padding-top:12px;
+    font-size:14px;
+}
+
+/* POLICY */
+.policy{
+    background:#080b10;
+}
+
+.policy-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.policy-box{
+    background:#0b0f15;
+    border:1px solid #1b222c;
+    padding:25px;
+    border-radius:15px;
+}
+
+.policy-box h3{
+    margin-bottom:10px;
+}
+
+.policy-box p{
+    color:#8e96a3;
+    font-size:14px;
+}
+
+/* CTA */
+.cta{
+    text-align:center;
+    background:
+    radial-gradient(circle at center,rgba(32,214,165,.12),transparent 50%),
+    #05070b;
+}
+
+.cta h2{
+    font-size:38px;
+    margin-bottom:15px;
+}
+
+.cta p{
+    color:#929aa6;
+    margin-bottom:25px;
+}
+
+/* FOOTER */
+footer{
+    background:#030508;
+    border-top:1px solid #171c24;
+    padding:45px 0 25px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:40px;
+}
+
+.footer-logo{
+    font-size:24px;
+    font-weight:bold;
+    margin-bottom:12px;
+}
+
+.footer-logo span{
+    color:#20d6a5;
+}
+
+footer p,
+footer a{
+    color:#737c89;
+    font-size:14px;
+}
+
+footer h4{
+    margin-bottom:12px;
+}
+
+.footer-links a{
+    display:block;
+    margin:7px 0;
+}
+
+.copyright{
+    border-top:1px solid #151a21;
+    margin-top:35px;
+    padding-top:20px;
+    text-align:center;
+    color:#5f6874;
+    font-size:12px;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+
+    nav{
+        display:none;
+    }
+
+    .menu{
+        display:block;
+    }
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .loan-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .steps{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .reviews{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:600px){
+
+    .hero{
+        padding:65px 0 50px;
+    }
+
+    .hero h1{
+        font-size:32px;
+    }
+
+    .hero p{
+        font-size:15px;
+    }
+
+    .trust-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .loan-grid{
+        grid-template-columns:1fr;
+    }
+
+    .steps{
+        grid-template-columns:1fr;
+    }
+
+    .policy-grid{
+        grid-template-columns:1fr;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+
+    section{
+        padding:60px 0;
+    }
+
+    .section-title h2{
+        font-size:29px;
+    }
+
+}
+
+/* MOBILE MENU */
+.mobile-menu{
+    display:none;
+    background:#080b10;
+    border-bottom:1px solid #1b222c;
+    padding:15px 5%;
+}
+
+.mobile-menu a{
+    display:block;
+    padding:10px 0;
+    color:#aab1bc;
+}
+
+.mobile-menu.active{
+    display:block;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+<div class="container nav">
+
+    <a href="#" class="logo">Online<span>Loans</span></a>
+
+    <nav>
+        <a href="#loans">Vay tiền</a>
+        <a href="#steps">Các bước</a>
+        <a href="#about">About</a>
+        <a href="#reviews">Đánh giá</a>
+        <a href="#faq">FAQ</a>
+        <a href="#policy">Chính sách</a>
+    </nav>
+
+    <div class="menu" onclick="toggleMenu()">☰</div>
+
+</div>
+
+<div class="mobile-menu" id="mobileMenu">
+    <a href="#loans">Vay tiền</a>
+    <a href="#steps">Các bước vay</a>
+    <a href="#about">About</a>
+    <a href="#reviews">Đánh giá</a>
+    <a href="#faq">Câu hỏi thường gặp</a>
+    <a href="#policy">Chính sách</a>
+</div>
+</header>
+
+
+<!-- HERO -->
+<section class="hero">
+
+<div class="container">
+
+    <div class="badge">GIẢI PHÁP TÀI CHÍNH ONLINE</div>
+
+    <h1>
+        Tìm giải pháp vay tiền
+        <span>phù hợp với bạn</span>
+    </h1>
+
+    <p>
+        Tham khảo và so sánh nhiều lựa chọn vay online
+        trên cùng một nền tảng. Đăng ký trực tuyến và
+        tìm hiểu điều kiện trước khi quyết định.
+    </p>
+
+    <a href="#loans" class="hero-btn">
+        Xem các lựa chọn vay →
+    </a>
+
+</div>
+
+</section>
+
+
+<!-- TRUST -->
+<div class="trust">
+<div class="container trust-grid">
+
+    <div class="trust-item">
+        <strong>12+</strong>
+        Lựa chọn
+    </div>
+
+    <div class="trust-item">
+        <strong>100%</strong>
+        Trực tuyến
+    </div>
+
+    <div class="trust-item">
+        <strong>24/7</strong>
+        Đăng ký
+    </div>
+
+    <div class="trust-item">
+        <strong>Miễn phí</strong>
+        Tham khảo
+    </div>
+
+</div>
+</div>
+
+
+<!-- LOANS -->
+<section id="loans">
+
+<div class="container">
+
+<div class="section-title">
+    <h2>12 lựa chọn vay online</h2>
+    <p>Chọn đơn vị phù hợp và kiểm tra điều kiện đăng ký.</p>
+</div>
+
+<div class="loan-grid">
+
+
+<!-- 01 -->
+<div class="loan-card">
+<span class="loan-number">01</span>
+<div class="loan-logo">M</div>
+<h3>Mazilla</h3>
+<p class="desc">Giải pháp vay trực tuyến tiện lợi.</p>
+
+<ul class="features">
+<li>Đăng ký trực tuyến</li>
+<li>Quy trình đơn giản</li>
+<li>Tiết kiệm thời gian</li>
+<li>Hỗ trợ hồ sơ online</li>
+</ul>
+
+<a href="https://LINK-CUA-BAN-01.com" target="_blank" rel="nofollow sponsored" class="loan-btn">
+Xem lựa chọn →
+</a>
+</div>
+
+
+<!-- 02 -->
+<div class="loan-card">
+<span class="loan-number">02</span>
+<div class="loan-logo">C</div>
+<h3>Cashonline</h3>
+<p class="desc">Lựa chọn tài chính online.</p>
+
+<ul class="features">
+<li>Đăng ký nhanh chóng</li>
+<li>Thao tác online</li>
+<li>Thông tin rõ ràng</li>
+<li>Không cần đến trực tiếp</li>
+</ul>
+
+<a href="https://LINK-CUA-BAN-02.com" target="_blank" rel="nofollow sponsored" class="loan-btn">
+Xem lựa chọn →
+</a>
+</div>
+
+
+<!-- 03 -->
+<div class="loan-card">
+<span class="loan-number">03</span>
+<div class="loan-logo">C</div>
+<h3>Credilo</h3>
+<p class="desc">Giải pháp tài chính trực tuyến.</p>
+
+<ul class="features">
+<li>Quy trình đăng ký online</li>
+<li>Thao tác thuận tiện</li>
+<li>Tiết kiệm thời gian</li>
+<li>Dễ dàng kiểm tra thông tin</li>
+</ul>
+
+<a href="https://LINK-CUA-BAN-03.com" target="_blank" rel="nofollow sponsored" class="loan-btn">
+Xem lựa chọn →
+</a>
+</div>
+
+
+<!-- 04 -->
+<div class="loan-card">
+<span class="loan-number">04</span>
+<div class="loan-logo">C</div>
+<h3>Credy</h3>
+<p class="desc">Tham khảo giải pháp vay phù hợp.</p>
+
+<ul class="features">
+<li>Đăng ký trực tuyến</li>
+<li>Giao diện đơn giản</li>
+<li>Tiện lợi trên điện thoại</li>
+<li>Quy trình online</li>
+</ul>
+
+<a href="https://LINK-CUA-BAN-04.com" target="_blank" rel="nofollow sponsored" class="loan-btn">
+Xem lựa chọn →
+</a>
+</div>
+
+
+<!-- 05 -->
+<div class="loan-card">
+<span class="loan-number">05</span>
+<div class="loan-logo">C</div>
+<h3>Crezu</h3>
+<p class="desc">Tìm hiểu các lựa chọn tài chính.</p>
+
+<ul class="features">
+<li>Đăng ký online</li>
+<li>Tiện lợi mọi lúc</li>
+<li>Quy trình trực tuyến</li>
+<li>Dễ dàng bắt đầu</li>
+</ul>
+
+<a href="https://LINK-CUA-BAN-05.com" target="_blank" rel="nofollow sponsored" class="loan-btn">
+Xem lựa chọn →
+</a>
+</div>
+
+
+<!-- 06 -->
+<div class="loan-card">
+<span class="loan-number">06</span>
+<div class="loan-logo">V</div>
+<h3>Vaymeo</h3>
+<p class="desc">Giải pháp vay online thuận tiện.</p>
+
+<ul class="features">
+<li>Đăng ký trực tuyến</li>
+<li>Thao tác đơn giản</li>
+<li>Hỗ trợ online</li>
+<li>Tiết kiệm thời gian</li>
+</ul>
+
+<a href="https://LINK-CUA-BAN-06.com" target="_blank" rel="nofollow sponsored" class="loan-btn">
+Xem lựa chọn →
+</a>
+</div>
+
+
+<!-- 07 -->
+<div class="loan-card">
+<span class="loan-number">07</span>
+<div class="loan-logo">F</div>
+<h3>Finloo</h3>
+<p class="desc">Tham khảo giải pháp tài chính online.</p>
+
+<ul class="features">
+<li>Đăng ký trực tuyến</li>
+<li>Quy trình online</li>
+<li>Tiện lợi trên smartphone</li>
+<li>Dễ dàng bắt đầu</li>
+</ul>
+
+<a href="https://LINK-CUA-BAN-07.com" target="_blank" rel="nofollow sponsored" class="loan-btn">
+Xem lựa chọn →
+</a>
+</div>
+
+
+<!-- 08 -->
+<div class="loan-card">
+<span class="loan-number">08</span>
+<div class="loan-logo">F</div>
+<h3>Finami</h3>
+<p class="desc">Lựa chọn tài chính trực tuyến.</p>
+
+<ul class="features">
+<li>Đăng ký online</li>
+<li>Thao tác thuận tiện</li>
+<li>Tiết kiệm thời gian</li>
+<li>Kiểm tra điều kiện online</li>
+</ul>
+
+<a href="https://LINK-CUA-BAN-08.com" target="_blank" rel="nofollow sponsored" class="loan-btn">
+Xem lựa chọn →
+</a>
+</div>
+
+
+<!-- 09 -->
+<div class="loan-card">
+<span class="loan-number">09</span>
+<div class="loan-logo">J</div>
+<h3>Jeff</h3>
+<p class="desc">Giải pháp tài chính trực tuyến.</p>
+
+<ul class="features">
+<li>Đăng ký trên nền tảng online</li>
+<li>Quy trình thuận tiện</li>
+<li>Tiếp cận dễ dàng</li>
+<li>Hỗ trợ trực tuyến</li>
+</ul>
+
+<a href="https://LINK-CUA-BAN-09.com" target="_blank" rel="nofollow sponsored" class="loan-btn">
+Xem lựa chọn →
+</a>
+</div>
+
+
+<!-- 10 -->
+<div class="loan-card">
+<span class="loan-number">10</span>
+<div class="loan-logo">C</div>
+<h3>Credilo</h3>
+<p class="desc">Tham khảo thêm lựa chọn tài chính.</p>
+
+<ul class="features">
+<li>Đăng ký trực tuyến</li>
+<li>Quy trình đơn giản</li>
+<li>Không cần đến trực tiếp</li>
+<li>Thao tác trên điện thoại</li>
+</ul>
+
+<a href="https://LINK-CUA-BAN-10.com" target="_blank" rel="nofollow sponsored" class="loan-btn">
+Xem lựa chọn →
+</a>
+</div>
+
+
+<!-- 11 -->
+<div class="loan-card">
+<span class="loan-number">11</span>
+<div class="loan-logo">C</div>
+<h3>CashFin</h3>
+<p class="desc">Giải pháp tài chính online.</p>
+
+<ul class="features">
+<li>Đăng ký trực tuyến</li>
+<li>Thao tác nhanh chóng</li>
+<li>Tiện lợi trên smartphone</li>
+<li>Thông tin dễ tiếp cận</li>
+</ul>
+
+<a href="https://LINK-CUA-BAN-11.com" target="_blank" rel="nofollow sponsored" class="loan-btn">
+Xem lựa chọn →
+</a>
+</div>
+
+
+<!-- 12 -->
+<div class="loan-card">
+<span class="loan-number">12</span>
+<div class="loan-logo">L</div>
+<h3>LoanPlus</h3>
+<p class="desc">Tham khảo giải pháp vay online.</p>
+
+<ul class="features">
+<li>Đăng ký online</li>
+<li>Quy trình thuận tiện</li>
+<li>Tiết kiệm thời gian</li>
+<li>Dễ dàng bắt đầu</li>
+</ul>
+
+<a href="https://LINK-CUA-BAN-12.com" target="_blank" rel="nofollow sponsored" class="loan-btn">
+Xem lựa chọn →
+</a>
+</div>
+
+
+</div>
+</div>
+</section>
+
+
+<!-- STEPS -->
+<section id="steps">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Các bước vay tiền online</h2>
+<p>Quy trình tham khảo đơn giản và thuận tiện.</p>
+</div>
+
+<div class="steps">
+
+<div class="step">
+<div class="step-icon">1</div>
+<h3>Chọn đơn vị</h3>
+<p>Tham khảo các lựa chọn và chọn đơn vị phù hợp.</p>
+</div>
+
+<div class="step">
+<div class="step-icon">2</div>
+<h3>Điền thông tin</h3>
+<p>Điền thông tin theo yêu cầu của đơn vị cung cấp.</p>
+</div>
+
+<div class="step">
+<div class="step-icon">3</div>
+<h3>Chờ xét duyệt</h3>
+<p>Đơn vị cung cấp sẽ kiểm tra thông tin đăng ký.</p>
+</div>
+
+<div class="step">
+<div class="step-icon">4</div>
+<h3>Nhận kết quả</h3>
+<p>Kiểm tra kết quả và các điều khoản trước khi quyết định.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- ABOUT -->
+<section id="about" class="about">
+
+<div class="container">
+
+<div class="section-title">
+<h2>About OnlineLoans</h2>
+<p>Nền tảng tham khảo các giải pháp tài chính online.</p>
+</div>
+
+<div class="about-content">
+
+<p>
+OnlineLoans giúp người dùng dễ dàng tham khảo nhiều lựa chọn
+tài chính trực tuyến tại một nơi.
+</p>
+
+<p>
+Chúng tôi cung cấp thông tin tổng quan để người dùng có thể
+tự tìm hiểu điều kiện, chi phí và các điều khoản trước khi
+đăng ký.
+</p>
+
+<p>
+<strong>Lưu ý:</strong> OnlineLoans không phải là tổ chức tín dụng
+và không trực tiếp cung cấp khoản vay.
+</p>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- REVIEWS -->
+<section id="reviews">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Đánh giá khách hàng</h2>
+<p>Một số phản hồi tham khảo từ người dùng.</p>
+</div>
+
+<div class="reviews">
+
+<div class="review">
+<div class="stars">★★★★★</div>
+<p>
+"Giao diện dễ sử dụng, tôi có thể xem nhiều lựa chọn
+trước khi quyết định đăng ký."
+</p>
+<strong>Nguyễn Minh Anh</strong>
+</div>
+
+<div class="review">
+<div class="stars">★★★★★</div>
+<p>
+"Thông tin được trình bày khá rõ ràng và thao tác
+trên điện thoại rất thuận tiện."
+</p>
+<strong>Trần Văn Nam</strong>
+</div>
+
+<div class="review">
+<div class="stars">★★★★☆</div>
+<p>
+"Tôi thích việc có nhiều lựa chọn để tham khảo
+thay vì phải tìm từng nơi riêng biệt."
+</p>
+<strong>Lê Hoàng</strong>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- FAQ -->
+<section id="faq">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Câu hỏi thường gặp</h2>
+<p>Những thông tin bạn nên biết trước khi đăng ký.</p>
+</div>
+
+<div class="faq">
+
+<details>
+<summary>OnlineLoans có trực tiếp cho vay không?</summary>
+<p>
+Không. OnlineLoans chỉ là nền tảng tham khảo và giới thiệu
+các lựa chọn tài chính. Khoản vay, điều kiện và quyết định
+duyệt hồ sơ thuộc về đơn vị cung cấp.
+</p>
+</details>
+
+<details>
+<summary>Tôi có phải trả phí khi tham khảo không?</summary>
+<p>
+Việc tham khảo thông tin trên website là miễn phí. Tuy nhiên,
+hãy luôn kiểm tra chi phí và điều khoản cụ thể trước khi ký
+kết hoặc nhận bất kỳ khoản vay nào.
+</p>
+</details>
+
+<details>
+<summary>Tôi có chắc chắn được duyệt vay không?</summary>
+<p>
+Không. Việc đăng ký không đảm bảo hồ sơ được chấp thuận.
+Kết quả phụ thuộc vào tiêu chí xét duyệt của từng đơn vị.
+</p>
+</details>
+
+<details>
+<summary>Tôi cần lưu ý gì trước khi vay?</summary>
+<p>
+Hãy kiểm tra tổng số tiền phải thanh toán, lãi suất, phí,
+thời hạn, phương thức thanh toán và các điều khoản liên quan
+trước khi đồng ý.
+</p>
+</details>
+
+<details>
+<summary>Tại sao tôi nên so sánh nhiều lựa chọn?</summary>
+<p>
+Mỗi đơn vị có thể có điều kiện, mức phí và thời hạn khác nhau.
+So sánh giúp bạn có thêm thông tin trước khi đưa ra quyết định.
+</p>
+</details>
+
+</div>
+</div>
+</section>
+
+
+<!-- POLICY -->
+<section id="policy" class="policy">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Chính sách & Điều khoản</h2>
+<p>Thông tin quan trọng khi sử dụng website.</p>
+</div>
+
+<div class="policy-grid">
+
+<div class="policy-box">
+<h3>Chính sách bảo mật</h3>
+<p>
+Chúng tôi tôn trọng quyền riêng tư của người dùng.
+Không cung cấp thông tin cá nhân cho bên thứ ba ngoài
+phạm vi cần thiết để vận hành dịch vụ, trừ trường hợp
+pháp luật yêu cầu hoặc người dùng đồng ý.
+</p>
+</div>
+
+<div class="policy-box">
+<h3>Điều khoản sử dụng</h3>
+<p>
+Thông tin trên website chỉ nhằm mục đích tham khảo.
+Người dùng cần tự kiểm tra thông tin, điều kiện và điều
+khoản của đơn vị cung cấp trước khi đăng ký.
+</p>
+</div>
+
+<div class="policy-box">
+<h3>Thông tin tài chính</h3>
+<p>
+Mỗi khoản vay có thể có lãi suất, phí và điều kiện khác nhau.
+Hãy đọc kỹ hợp đồng và tổng chi phí phải thanh toán trước
+khi quyết định vay.
+</p>
+</div>
+
+<div class="policy-box">
+<h3>Miễn trừ trách nhiệm</h3>
+<p>
+OnlineLoans không đảm bảo hồ sơ sẽ được phê duyệt và không
+chịu trách nhiệm đối với quyết định tín dụng của các đơn vị
+được giới thiệu trên website.
+</p>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- CTA -->
+<section class="cta">
+
+<div class="container">
+
+<h2>Bắt đầu tìm hiểu ngay</h2>
+
+<p>
+Tham khảo các lựa chọn và tìm giải pháp phù hợp với nhu cầu của bạn.
+</p>
+
+<a href="#loans" class="hero-btn">
+Xem 12 lựa chọn →
+</a>
+
+</div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+<div class="container">
+
+<div class="footer-grid">
+
+<div>
+<div class="footer-logo">Online<span>Loans</span></div>
+
+<p>
+Nền tảng tham khảo các giải pháp tài chính
+trực tuyến. Hãy đọc kỹ điều khoản trước khi
+đưa ra quyết định.
+</p>
+</div>
+
+<div>
+<h4>Điều hướng</h4>
+
+<div class="footer-links">
+<a href="#loans">Vay tiền</a>
+<a href="#steps">Các bước vay</a>
+<a href="#about">About</a>
+<a href="#reviews">Đánh giá</a>
+</div>
+
+</div>
+
+<div>
+<h4>Thông tin</h4>
+
+<div class="footer-links">
+<a href="#faq">Câu hỏi thường gặp</a>
+<a href="#policy">Chính sách</a>
+<a href="#policy">Điều khoản</a>
+</div>
+
+</div>
+
+</div>
+
+<div class="copyright">
+© 2026 OnlineLoans. All rights reserved.
+</div>
+
+</div>
+
+</footer>
+
+
+<script>
+
+function toggleMenu(){
+    document.getElementById("mobileMenu").classList.toggle("active");
+}
+
+document.querySelectorAll(".mobile-menu a").forEach(function(link){
+    link.addEventListener("click",function(){
+        document.getElementById("mobileMenu").classList.remove("active");
+    });
+});
+
+</script>
+
+</body>
+</html>
